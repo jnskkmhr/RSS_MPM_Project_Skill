@@ -69,3 +69,9 @@ Append-only. Newest at the bottom. One entry per decision: date, decision, why.
 
 - "If it failed, keep sending job until it succeed (you can fix something if the failure is from code, if not send job until succeed)." A training that fails or stalls at start-up is relaunched at once, on a pool that starts jobs (`isaac-lab-l40-07`, `isaac-lab-l40s-03`), without asking; a failure in the code is fixed first. "Failed" is not reported as an end state.
 - The MPM tow training on the fixed code (from `3qymp37c`) was resubmitted by the lead on `isaac-lab-l40-07` as `g1-tow-mpm-mixed-nostop-3` at 23:07 PST; a duplicate `-4` created by a submit call that had appeared rejected was cancelled.
+
+## 2026-11-28: evaluation of the two retrained MPM walking policies started (C-1)
+
+- Junnosuke, 23:15 PST: "now we have retrained MPM policy both with cache and without cache. please update the result C1 (slide T3, you can remove old results)". He did not choose an evaluation setup or a measure; the lead proceeded on the checked recommendations rather than wait: the setup of `checks/T3.md` Check 19 section 6 and the measure of Check 20's recommendation, extended to four policies (MJWarp `3qymp37c`, RFT `6t0h2ud8`, MPM without cache `j0scsgdy`, MPM with cache `nofmls54`, final checkpoints, identical starts, fixed code). He can change either; the reading is committed before the runs.
+- Order: reference set (7 cells), then the training-condition arm (without and with cache), then the sleeping twin, the 1600-sweep twin on edge cells and the second grid. The C-1 slides are rebuilt after the reference set; slides measured with the shin-foot stop or with `aga5ovkp` are removed from the page (git keeps them).
+- Sent to rss-T3 at 23:22 PST. Results are marked "not yet checked" on the page until a fresh agent has checked them; nothing goes to `FINAL.md` before that.
