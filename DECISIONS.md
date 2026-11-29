@@ -64,3 +64,8 @@ Append-only. Newest at the bottom. One entry per decision: date, decision, why.
 - Decided by Junnosuke, given directly to the paper session (rss-T7): Q4 of the experiments is "Does the pipeline transfer to hardware?" (Section IV-D "Hardware Experiments"). Go2 is dropped from the paper; multiple embodiments and task transfer are covered implicitly by Q3. The method section lists the tasks as walking, soil manipulation (UR10, C-2, from Max) and object transport.
 - Consequence for the tasks: T2 no longer owes Go2 results for the paper; its remaining paper work is G1 object transport (C-3). Earlier entries of this file and `tasks/T2.md` that plan Go2 are out of date on this point.
 - Open with this section: the hardware sentence says all three walking policies traverse the flat testbed and a 10 degree slope, while in simulation MJWarp reaches 7 of 40 at +10 degrees on a planar slope (0 of 40 from +15); and the MPM policy deployed so far was trained with the shin-foot stop. Both were raised with him on 2026-11-25.
+
+## 2026-11-28: relaunch rule for trainings (Junnosuke)
+
+- "If it failed, keep sending job until it succeed (you can fix something if the failure is from code, if not send job until succeed)." A training that fails or stalls at start-up is relaunched at once, on a pool that starts jobs (`isaac-lab-l40-07`, `isaac-lab-l40s-03`), without asking; a failure in the code is fixed first. "Failed" is not reported as an end state.
+- The MPM tow training on the fixed code (from `3qymp37c`) was resubmitted by the lead on `isaac-lab-l40-07` as `g1-tow-mpm-mixed-nostop-3` at 23:07 PST; a duplicate `-4` created by a submit call that had appeared rejected was cancelled.
