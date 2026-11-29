@@ -514,7 +514,7 @@ Caveats:
 - **Neither simulator is the truth,** and there is no experiment.
 - **Provenance:** `~/isaac/dem_compare` (commit `d52aa4d`) has no remote.
 
-### T5: Particle NeRD in place of MPM for the G1 walking task (first merge 2026-11-25; training still running)
+### T5: Particle NeRD in place of MPM for the G1 walking task (first merge 2026-11-25; training finished, full-bed evaluation merged 2026-11-29)
 
 Checked twice in `checks/T5.md`. Workspace `~/isaac/worktrees/mpm-unification/IsaacLab-particle-nerd` (task `IsaacContrib-Velocity-G1-29dof-ParticleNeRD-Mixed`, package `g1_29dof_nerd`); the unified worktree was left untouched. Training run W&B `657cyza6` (corrected step) in progress; the first run `rcvgr7b9` trained on a faulty recorded-graph step and is not used.
 
@@ -531,6 +531,29 @@ Caveats:
 - **The fix cannot simply skip the robot:** towed objects are convex-hull sand colliders and need the conversion.
 - **NeRD is used outside its training data** in this task: it never saw a foot load, a tilted floor, slopes above 10 degrees or the task's waves.
 
+
+> **The finished NeRD-trained policy in MPM on the full particle bed (merged 2026-11-29, `checks/T5.md` Check 5, pass with corrections; reading committed before the runs).** The policy whose sand was stepped only by Particle NeRD in training (`2qvrpyy8`, iteration 19,999) reaches a walking goal in 10 of 10 trials on each of five level MPM grounds, as do the two MPM-trained policies (`j0scsgdy` without and `nofmls54` with the tile cache, iteration 19,999); no termination fires in 180 trials. It tracks the commanded speed worse than both MPM-trained policies on every ground: over the 2.0 s before the goal it walks at 0.85 to 0.88 of the 1.0 m/s command against 0.96 to 1.00, a difference of 0.080 to 0.147, and it is below both in 100 of 100 pairs of equal starts. Its velocity error from 1.0 s after the start to the goal is 0.126 to 0.149 m/s against 0.035 to 0.050 m/s; the error is the missing speed.
+>
+> | Ground (kg/m³, friction) | NeRD-trained | MPM-trained, no cache | MPM-trained, tile cache |
+> |---|---|---|---|
+> | beach sand (1800, 0.80) | 0.864 | 0.956 | 0.970 |
+> | dense sand (3000, 0.90) | 0.878 | 0.958 | 0.961 |
+> | light sand (1000, 0.70) | 0.854 | 0.963 | 0.997 |
+> | packed poppy seed (682, 1.07) | 0.861 | 0.964 | 0.996 |
+> | loose poppy seed (640, 0.73) | 0.854 | 0.962 | 1.002 |
+> | beach sand, 100 sweeps | 0.857 | 0.951 | 0.957 |
+>
+> Speed as a share of the command, mean of 10 trials; walking goals 10 of 10 in all 18 cells.
+>
+> Conditions: T3's walking test on a walled bed of 6.8 x 2.0 x 0.25 m, voxel 0.02 m, 850,000 particles per robot, every particle simulated in every step (no streaming window, no tile cache, no sleeping); 1.0 m/s, 5 m, 13 s; 5 runs of 2 robots per cell on NVIDIA L40S; sand solve at 25 sweeps; code `64dd1de03`, without the shin-foot stop. Walls raised to 0.35 m; non-finite plastic volume ratios of a few particles set back to 1 (this sand has hardening 0 and its yield law does not read the value).
+>
+> Limits:
+> - **The counts are at the ceiling in every cell** and no policy trained without sand was run, so the counts do not show that what transfers was learned from the surrogate's sand. The speed share is the measure that separates the policies.
+> - **The ten trials of a cell are ten fixed starts on one bed**, the same ten in every cell; their spread (standard deviation 0.002 to 0.0035) is the sensitivity to the start. One training run per simulator.
+> - **The trainings differ in more than the simulator:** one sand (1600 kg/m³, friction 0.48) against a randomized range, and 1.97 against 1.23 billion samples. The cause of the worse speed tracking is not identified.
+> - **Level ground only.** The full bed of the task is flat; the +20° result of Check 4 is on the streaming window.
+> - **The MPM is not converged** (voxel 0.02 m at 25 sweeps): at 100 sweeps every policy walks 0.006 to 0.014 lower in the share on beach sand.
+> - **Against the streaming window of Check 4** (`2qvrpyy8` and `j0scsgdy` only): walking goals 10 of 10 on both, mean share within 0.017 on every ground; the two sets also differ in task, start, robots per run and GPU.
 
 **The NeRD-trained policy in MPM at four checkpoints (merged 2026-11-27, `checks/T5.md` Check 4, pass with corrections; reading committed before the checkpoints).** Policies: Particle NeRD `2qvrpyy8` (16 L40 x 256 environments, one sand, 33.9 h) and MPM `j0scsgdy` (40 L40S x 64 environments, randomized sand, 35.3 h), both 20,000 iterations on the code without the shin-foot stop; at every iteration the NeRD-trained policy has had 1.6 times the samples (1.97 against 1.23 billion environment steps at the end). One training run each; every evaluation cell is one run on a local RTX 5090.
 
