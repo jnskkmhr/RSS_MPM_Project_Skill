@@ -93,3 +93,8 @@ Append-only. Newest at the bottom. One entry per decision: date, decision, why.
 
 - "during training, don't draw anything, just fixed mesh like rigid/RFT; for Play enable isosurface by default." T1 changed, uncommitted, in the shared unified checkout (`velocity_mpm/config/g1_29dof/streaming_mpm_env_cfg.py`, three lines): the training configuration sets the sand's `render_mode` to "particles" (the viewer's particles are already off, so no sand is drawn and no sand surface is built from the cache), the play configuration sets "isosurface". Rendering only; no physics setting changes. Any training bundled from the checkout from now on gets it; training videos then show terrain mesh and robots without sand.
 - Reason: with the tile cache, recording a training video cost about 18 to 24 s per recording iteration (`checks/T1.md`, check of 2026-11-29). T1's local test after the change: 1.75 to 1.84 s per iteration while recording against 1.52 to 1.55 s otherwise (16 environments; not measured at 64).
+
+## 2026-11-29: the two cube-only MPM tow trainings cancelled (Junnosuke, given to rss-T2)
+
+- At 18:51 PST T2 cancelled, on his direct word, `g1-tow-mpm-mixed-nostop-3` (W&B `sobkqpcg`, at step 28,561 of 39,999) and `g1-tow-mpm-mixed-nostop-mpmwalk-1` (`yp8guhbd`, at 27,538). Reason: they do not randomize the object shape. Not relaunched; the relaunch rule does not apply to a run he cancels. Checkpoints stay in W&B.
+- The towing comparison without the stop now rests on the box/sphere/wheel set: `g1-tow-objects-rigid-1` (`zb8d74gh`), `g1-tow-objects-rft-1` (`0lhozz17`), `g1-tow-objects-mpm-nostop-1` (`r6hi904s`, about 38 h left at 18:51). Figure 29 gets a preliminary MPM bar from `yp8guhbd` at iteration 27,000, as he asked.
