@@ -527,6 +527,15 @@ Caveats:
 - **Neither simulator is the truth,** and there is no experiment.
 - **Provenance:** `~/isaac/dem_compare` (commit `d52aa4d`) has no remote.
 
+**Calibration, force measure and one-way box (rounds 8 and 9; merged 2026-11-29, `checks/T8.md` check 9, pass with corrections).**
+- **Ring shear at constant pressure.** DEM dry sand: 0.552 ± 0.024 by the rule fixed before the runs (9 runs, 1 to 4 kPa); 0.571 at the plateau. Fine MPM at the shipped friction 0.73: 0.591 ± 0.018. The solver's parameter is not the shear ratio.
+- **Calibrated parameter, fine MPM: 0.66 by the rule, 0.70 at the plateau and at equal pressure.** The box tests ran at 0.66. Task settings: 0.64 was used; the sand compacts 45 to 50 mm under the lid and has no plateau. The value is per discretization and is used in T8 only; training runs at 0.73.
+- **Box on the DEM motion (one-way, a driver option; within 0.12 mm of its plan).** Fine MPM at 0.66, 27 pairs per motion, force error while the box moves (DEM seed against seed): push 23 % (21 %), push down 40 % (9 %), twist torque 24 % (19 %), twist force vector 72 % (42 %); with holds 23 / 67 / 72 %.
+- **Size.** Push drag 1.06 to 1.16 times DEM; push-down force 1.35 times; twist torque 0.77 to 0.84 times. One bed, two-way: the drag rises from 1.07 to 1.35 between 0.65 and 0.73.
+- **Surface, fine MPM.** Rim height within 7 to 13 % in four motions, at the DEM seed scatter. Trench 11 % (push) and pit 27 % (push up) too shallow, against a seed scatter of 3 to 4 %; under a flat box the DEM surface reads about 0.5 cm deep (15 mm grains). Depth is not a result for push down and twist.
+- **Task settings (3 cm) at 0.64.** Push 25 % (21 %), drag 0.96 to 1.05 times DEM by a cancellation of two errors; push-down force 0.32 times DEM (69 %); torque 0.62 times (36 %); no rim; sinkage 16 times DEM at 350 N.
+- **Two-way against one-way.** The 454 % with holds in the two-way runs was the box creeping 8 mm after its plan stopped; one-way it is 67 %.
+
 ### T5: Particle NeRD in place of MPM for the G1 walking task (first merge 2026-11-25; training finished, full-bed evaluation merged 2026-11-29)
 
 Checked twice in `checks/T5.md`. Workspace `~/isaac/worktrees/mpm-unification/IsaacLab-particle-nerd` (task `IsaacContrib-Velocity-G1-29dof-ParticleNeRD-Mixed`, package `g1_29dof_nerd`); the unified worktree was left untouched. Training run W&B `657cyza6` (corrected step) in progress; the first run `rcvgr7b9` trained on a faulty recorded-graph step and is not used.
